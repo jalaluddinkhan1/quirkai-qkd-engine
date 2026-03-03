@@ -1,0 +1,25 @@
+# QKD Production System Requirements
+# Core scientific computing
+numpy>=1.21.0
+scipy>=1.9.0
+cryptography>=3.4.8
+requests>=2.28.0
+
+# Quantum Computing with Qiskit (Optional but Recommended)
+qiskit>=0.43.0
+qiskit-ibmq-provider>=0.19.0
+qiskit-aer>=0.11.0
+qiskit-visualization>=0.3.0
+
+# Development and testing
+pytest>=7.0.0
+matplotlib>=3.5.0  # For quantum circuit visualization
+
+# System requirements
+python>=3.8.0
+pip>=21.0
+
+# Installation notes:
+# For full quantum hardware support: pip install qiskit[all]
+# For simulation only: pip install qiskit qiskit-aer
+# For IBM Quantum access: pip install qiskit-ibmq-provider
