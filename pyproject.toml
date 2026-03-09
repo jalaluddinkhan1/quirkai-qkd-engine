@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "quirkai-qkd"
 version = "1.0.0"
-description = "Production-grade Quantum Key Distribution engine with information-theoretic security"
+description = "Quantum Key Distribution engine with information-theoretic security"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [
@@ -16,7 +16,7 @@ maintainers = [
 ]
 keywords = ["quantum", "cryptography", "qkd", "security", "bb84"]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
@@ -52,6 +52,8 @@ dev = [
     "mypy>=0.950",
     "bandit>=1.7.0",
     "safety>=2.0.0",
+    "hypothesis>=6.0.0",
+    "sympy>=1.11.0",
 ]
 docs = [
     "mkdocs>=1.4.0",

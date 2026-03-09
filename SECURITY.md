@@ -2,76 +2,52 @@
 
 ## Supported Versions
 
-| Version | Supported          |
-|---------|--------------------|
-| 1.0.x   | :white_check_mark: |
+| Version | Supported |
+|---|---|
+| 2.2.x | ✅ |
+| 1.0.x | ❌ (deprecated) |
 
 ## Reporting a Vulnerability
 
-The QuirkAI QKD Distillation Engine is a cryptographic library designed to provide information-theoretic security. We take security vulnerabilities seriously.
+**Do not open a public GitHub issue for security vulnerabilities.**
 
-### How to Report
+Open a [GitHub Security Advisory](https://github.com/QuirkAI/QTquirk-main/security/advisories/new)
+(private, visible only to maintainers) with:
 
-**Please do not report security vulnerabilities through public GitHub issues.**
-
-Instead, please send an email to: **security@quirkai.tech**
-
-### What to Include
-
-Please include the following information in your report:
-- Type of vulnerability (e.g., side-channel, implementation flaw, protocol weakness)
-- Detailed description of the issue
-- Steps to reproduce the vulnerability
+- Type of vulnerability (side-channel, implementation flaw, protocol weakness)
+- Detailed description and steps to reproduce
 - Potential impact assessment
-- Any suggested fixes or mitigations
+- Suggested fix or mitigation (if known)
 
-### Response Timeline
+**Response timeline**: acknowledgement within 48 hours; patch within 30 days.
 
-- **Initial response**: Within 24 hours
-- **Detailed assessment**: Within 7 days
-- **Patch release**: Within 30 days (depending on severity)
+We follow responsible disclosure — patches are prepared before public disclosure,
+and reporters receive credit in the advisory (with permission).
 
-### Security Features
+## Threat Model
 
-This implementation includes:
-- Information-theoretic security proofs
-- Finite-key analysis
-- Composable security framework
-- Side-channel resistance measures
-- Industrial-grade cryptographic security
+See [THREAT_MODEL.md](THREAT_MODEL.md) for the full adversary model. In summary:
 
-### Security Audits
+| Attack | Mitigation |
+|---|---|
+| Photon-Number-Splitting (PNS) | Decoy-state LP bounds (Ma et al. 2005) |
+| Intercept-resend | QBER > 11% → protocol abort |
+| Classical channel MITM | Wegman-Carter authentication, ε_auth ≤ 2⁻¹²⁷ |
+| Detector side-channel | MDI-QKD variant (fully immune) |
+| Unlimited computation | Information-theoretic proofs (no computational assumptions) |
 
-The codebase undergoes regular security audits including:
-- Static code analysis
-- Cryptographic protocol verification
-- Side-channel resistance testing
-- Compliance with ETSI GS QKD 014 standards
+## Residual Limitations
 
-### Responsible Disclosure
+- This is a **software simulation engine**. Physical deployment requires certified
+  quantum hardware (single-photon detectors, QRNG, optical phase modulators).
+- The initial pre-shared authentication key must be distributed via a trusted channel.
+- Host-level side-channel resistance (power, timing) depends on the deployment environment.
 
-We follow responsible disclosure principles:
-- Work with reporters to understand and validate vulnerabilities
-- Provide credit in security advisories (with permission)
-- Coordinate public disclosure timeline
-- Ensure patches are available before public disclosure
+## Verified Properties
 
-### Security Best Practices
+Cryptographic primitives are verified against published proofs and property-based tests:
 
-Users should:
-- Keep the library updated to the latest version
-- Follow proper key management procedures
-- Use authenticated quantum channels
-- Monitor system logs for anomalies
-- Follow deployment security guidelines
-
-### Threat Model
-
-This system is designed to protect against:
-- Quantum adversaries with unlimited computational power
-- Side-channel attacks
-- Implementation attacks
-- Protocol-level vulnerabilities
-- Device compromises
-
-For security questions or concerns, contact: security@quirkai.tech
+- `tests/crypto_verification/test_privacy_amplification.py` — GF(2) linearity, FFT vs. naive, LHL output length
+- `tests/crypto_verification/test_authentication.py` — field properties, ε-universality, OTP secrecy
+- `tests/crypto_verification/test_decoy_state.py` — Hoeffding/Serfling bounds, LP decoy analysis
+- `proofs/formal_security.py` — formal security invariants

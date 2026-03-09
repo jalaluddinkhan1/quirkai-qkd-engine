@@ -1,12 +1,12 @@
 """
-QuirkAI QKD Distillation Engine
+QTquirk — Decoy-State BB84 QKD Engine
 
-A high-assurance cryptographic implementation of the Decoy-State BB84 protocol.
+High-assurance implementation of Quantum Key Distribution with
+information-theoretic security (ε ≤ 10⁻¹⁰, composable framework).
 """
 
-__version__ = "0.1.0"
-__author__ = "Jalaluddin khan (AK)- kai"
-__license__ = "MIT License"
+__version__ = "2.2.0"
+__license__ = "MIT"
 
 from .core import *
 from .utils import *
@@ -31,7 +31,6 @@ __all__ = [
     "TimingSynchronization",
     "KeyManagementSystem",
     "QKDMonitor",
-    "AdvancedDeviceParameters",
     "TwinFieldQKDProtocol",
     "QuantumRepeaterNetwork",
     "MeasurementDeviceIndependentQKD",
